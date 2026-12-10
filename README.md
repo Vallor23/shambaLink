@@ -13,6 +13,7 @@ Step 1: Project scaffold completed.
 - Exploratory analysis: **completed**
 - Forecast model comparison: **completed**
 - README results: **real held-out results recorded below**
+- Project documentation: **completed**
 
 ## Data
 
@@ -20,8 +21,9 @@ The intended model input is a public Kenyan maize price dataset supplied locally
 for analysis.
 
 - Source: World Food Programme food and market price data, supplied via two Kenya CSV exports
-- URL: `https://data.humdata.org/dataset/wfp-food-prices-for-kenya` (to verify against the supplied files)
-- Licence: **TODO - verify and record the licence**
+- URL: `https://data.humdata.org/dataset/wfp-food-prices-for-kenya`
+- Licence: Creative Commons Attribution for Intergovernmental Organisations
+  (CC BY-IGO); verified from the HDX dataset metadata on 2026-12-10
 - Supplied to this repository: **2026-12-10**
 - Original download date: **TODO - confirm the date when the files were originally downloaded**
 - Raw files:
@@ -41,8 +43,8 @@ The executed Step 2 notebook:
 - retained missing periods as gaps rather than forward-filling stale prices; and
 - saved the cleaned panel to `data/processed/maize_prices.csv`.
 
-These numbers come from executed code. The licence and original download date
-remain TODOs until they are confirmed.
+These numbers come from executed code. The licence is verified as CC BY-IGO;
+the original file download date remains TODO until confirmed.
 
 ## Exploratory summary
 
@@ -83,8 +85,8 @@ baseline. It was not tuned to win. Seasonal naive was substantially weaker.
 These figures describe only Kitui retail white maize and may not generalize
 nationally or to other commodities, wholesale prices, or later periods.
 
-Until the source, licence, and download date are recorded, no dataset should be
-considered documented for publication or reuse.
+The source and licence are recorded, but the original file download date still
+needs confirmation before the data inventory is complete.
 
 Data handling details will be recorded in [data/README.md](data/README.md).
 
@@ -101,31 +103,45 @@ tests/          Unit tests for reusable functions
 
 ## Forecasting plan
 
-Planned model comparisons will use chronological held-out data and include a
-naive last-value baseline, seasonal naive baseline, moving average, SARIMA or
-ETS, and gradient boosting with lag and calendar features. Metrics will be
-reported only after code has run and generated them.
+The implemented comparison uses chronological held-out data and includes the
+naive last-value baseline, seasonal naive baseline, moving-average baseline,
+ETS, and gradient boosting with lag and month features. The executed results
+are reported above.
 
 ## Reproducibility
 
 The Python environment is pinned in `requirements.txt`. Forecasting randomness
-will be controlled with a fixed random seed in the later modeling work.
+is controlled with random seed 42 for gradient boosting and the seeded setup.
+The notebooks are intended to be rerun from the repository root using the
+supplied raw CSV files.
 
 ## Limitations
 
-- No source data has been loaded yet.
-- No forecasts or performance metrics have been calculated.
-- Data coverage, frequency, unit of measure, gaps, and market coverage are unknown.
-- No causal claims are made.
+- The original download date for the supplied source files is not yet confirmed.
+- The forecast evaluation covers 36 held-out months for one market, one commodity,
+  and one retail price series: Kitui retail Maize (white).
+- The 180-month series has a selected-history limit and does not represent
+  national maize prices or every Kenyan market.
+- Missing and uneven market-period coverage prevent a representative panel-wide
+  forecasting claim.
+- The ADF test and descriptive plots do not establish causality or the reason
+  for price changes.
+- The ETS, gradient-boosting, and baseline results are historical model
+  comparisons, not guarantees of future performance.
+- The prototype's farmer, bid, buyer, verification, and M-PESA values are
+  sample/simulation data and are not included in this analysis.
 
 ## What is not done yet
 
-- Loading a public maize price dataset
-- Cleaning and standardising dates and units
-- Exploratory charts and stationarity tests
-- Held-out and walk-forward model evaluation
-- Real results and limitations based on executed analysis
-- Dashboard or prototype integration
+- Confirmation of the original source download date
+- Forecast evaluation for additional markets and commodities
+- National or market-panel aggregation with defensible coverage rules
+- SARIMA, if it is needed after more targeted data diagnostics
+- Out-of-sample testing on later, separately available data
+- Causal analysis or drivers of maize prices
+- Insurance premium, loss, payout, or risk-modelling integration
+- A live dashboard
+- Integration with the prototype's separate simulated interface
 
 The simulated Shamba Link product data is **sample/simulation data**, not real
 farmer, bid, buyer, verification, or M-PESA activity.

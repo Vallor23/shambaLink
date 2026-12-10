@@ -10,7 +10,7 @@ verification, and M-PESA flows, is separate and has not been added here.
 Step 1: Project scaffold completed.
 
 - Data loading and cleaning: **completed**
-- Exploratory analysis: **not started**
+- Exploratory analysis: **completed**
 - Forecast model comparison: **not started**
 - README results: **pending real, executed results**
 
@@ -43,6 +43,25 @@ The executed Step 2 notebook:
 
 These numbers come from executed code. The licence and original download date
 remain TODOs until they are confirmed.
+
+## Exploratory summary
+
+Step 3 uses the 180-month Kitui retail Maize (white) series, from
+2006-01-01 through 2020-12-01. Executed statistics from that series are:
+
+- mean: 30.77 KES/kg;
+- median: 33.00 KES/kg;
+- linear trend slope: 0.1191 KES/kg per month;
+- estimated 12-month trend change: 1.43 KES/kg;
+- ADF statistic: -3.1301;
+- ADF p-value: 0.024405629975481763;
+- seasonality strength: 0.1333.
+
+The ADF result rejects a unit root at the 5% level for this selected series,
+so it appears stationary under that test. Seasonality strength is low relative
+to 1, and the result does not describe all markets or maize products. The
+missing-data and distribution plots show that coverage is uneven across the
+panel and that this summary is not a Kenyan-wide maize price index.
 
 Until the source, licence, and download date are recorded, no dataset should be
 considered documented for publication or reuse.

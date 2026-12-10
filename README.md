@@ -11,8 +11,8 @@ Step 1: Project scaffold completed.
 
 - Data loading and cleaning: **completed**
 - Exploratory analysis: **completed**
-- Forecast model comparison: **not started**
-- README results: **pending real, executed results**
+- Forecast model comparison: **completed**
+- README results: **real held-out results recorded below**
 
 ## Data
 
@@ -62,6 +62,26 @@ so it appears stationary under that test. Seasonality strength is low relative
 to 1, and the result does not describe all markets or maize products. The
 missing-data and distribution plots show that coverage is uneven across the
 panel and that this summary is not a Kenyan-wide maize price index.
+
+## Baseline and model comparison
+
+The Step 4 walk-forward test used 36 held-out months from 2018-01-01 through
+2020-12-01, after training on 144 earlier observations. One-month forecasts
+expanded the available history at each origin; no held-out value was used in
+training a later forecast.
+
+| Model | MAE (KES/kg) | MAPE (%) | RMSE (KES/kg) |
+|---|---:|---:|---:|
+| ETS additive | 2.2918 | 6.9797 | 3.0155 |
+| Naive last value | 2.3367 | 6.9803 | 3.1295 |
+| Gradient boosting | 2.4613 | 7.2925 | 3.1866 |
+| Moving average (3) | 2.5811 | 7.4978 | 3.7818 |
+| Seasonal naive | 11.6689 | 34.5372 | 13.4721 |
+
+ETS additive had the lowest MAE, 0.0449 KES/kg below the naive last-value
+baseline. It was not tuned to win. Seasonal naive was substantially weaker.
+These figures describe only Kitui retail white maize and may not generalize
+nationally or to other commodities, wholesale prices, or later periods.
 
 Until the source, licence, and download date are recorded, no dataset should be
 considered documented for publication or reuse.
